@@ -54,7 +54,8 @@ The full design system (tokens for both themes, type scale, spacing, imagery, mo
 │   ├── hiking_nature.html
 │   └── ai_it_mathematics.html
 └── docs/
-    └── screenshots/        # Screenshots for this README
+    ├── screenshots/        # Screenshots for this README
+    └── wireframes/         # Lo-fi SVG wireframes (home desktop + mobile, detail page), importable into Adobe XD / Figma
 ```
 
 ## Running locally
