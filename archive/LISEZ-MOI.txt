@@ -1,0 +1,12 @@
+Contenu de archive/
+====================
+
+Ce dossier garde pour mémoire ce qui ne sert plus au site.
+Le projet fonctionne sans lui.
+
+FAQ.md
+  Notes générales du début du projet (mai 2026) : à quoi sert un dossier
+  assets/, ce qu'il faut savoir avant de remplacer les images d'exemple par
+  ses propres photos, et comment créer des fichiers WebP.
+  Archivé le 21 décembre 2026, lors de la réorganisation selon
+  PROJECT_STRUCTURE.md.

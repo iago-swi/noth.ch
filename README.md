@@ -32,45 +32,51 @@ The full design system (tokens for both themes, type scale, spacing, imagery, mo
 
 ## Structure
 
+The project follows [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md): the website lives in `site/`, and only that folder goes on the server.
+
 ```
 /
-├── index.html              # English homepage at the root (fallback when the .htaccess redirect doesn't apply)
-├── .htaccess               # Apache language redirect (Accept-Language → /fr/, /de/, /it/, else /en/) + 404
-├── 404.html
+├── site/                   # The website: its contents are what gets uploaded
+│   ├── index.html          # English homepage (fallback when the .htaccess redirect doesn't apply)
+│   ├── 404.html
+│   ├── .htaccess           # Apache language redirect (Accept-Language → /fr/, /de/, /it/, else /en/) + 404
+│   ├── en/  fr/  de/  it/  # One folder per language, mirrored content
+│   │   ├── index.html
+│   │   ├── translation_languages.html
+│   │   ├── travel_photography.html
+│   │   ├── hiking_nature.html
+│   │   └── ai_it_mathematics.html
+│   ├── css/
+│   │   └── style.css       # The single stylesheet
+│   ├── js/
+│   │   └── script.js       # Empty placeholder; the theme toggle is inline in each page
+│   └── images/             # Favicon, portrait, card images, book covers (web-ready copies)
+├── assets/                 # Source files (originals). Local only: not on GitHub, not on the server
+├── archive/                # Kept for reference only (see archive/LISEZ-MOI.txt)
+├── docs/
+│   ├── screenshots/        # Screenshots for this README
+│   └── wireframes/         # Lo-fi SVG wireframes (home desktop + mobile, detail page), importable into Adobe XD / Figma
+├── CHANGELOG.md            # Version history, newest first
+├── VERSIONING.md           # How versions are numbered and published
+├── PROJECT_STRUCTURE.md    # How the project's files are organised
 ├── design-system.md        # Design reference (tokens, type, spacing, motion)
 ├── CLAUDE.md / AGENTS.md   # Guidance for AI coding agents
-├── FAQ.md                  # Notes on assets, images, WebP
-├── assets/
-│   └── favicon.svg
-├── css/
-│   └── style.css           # The single stylesheet
-├── js/
-│   └── script.js           # Empty placeholder; the theme toggle is inline in each page
-├── images/                 # Portrait, card images, book covers
-├── en/  fr/  de/  it/      # One folder per language, mirrored content
-│   ├── index.html
-│   ├── translation_languages.html
-│   ├── travel_photography.html
-│   ├── hiking_nature.html
-│   └── ai_it_mathematics.html
-└── docs/
-    ├── screenshots/        # Screenshots for this README
-    └── wireframes/         # Lo-fi SVG wireframes (home desktop + mobile, detail page), importable into Adobe XD / Figma
+└── LICENSE
 ```
 
 ## Running locally
 
-No build pipeline. Any static file server works:
+No build pipeline. Serve the `site/` folder with any static file server:
 
 ```powershell
 # Python
-python -m http.server 8080
+python -m http.server 8080 --directory site
 
 # Node
-npx serve .
+npx serve site
 ```
 
-Then open <http://localhost:8080>. Local servers ignore `.htaccess`, so the root shows the English `index.html`; the language pages are under `/en/`, `/fr/`, `/de/` and `/it/`.
+Then open <http://localhost:8080>. Local servers ignore `.htaccess`, so the root shows the English `index.html`; the language pages are under `/en/`, `/fr/`, `/de/` and `/it/`. Since internal links are relative, you can also open `site/index.html` straight from disk.
 
 ## Design touches
 
@@ -89,7 +95,7 @@ Mobile-first `min-width` breakpoints at 640 / 768 / 1024 / 1280 px. They widen t
 
 ## Deployment
 
-Any static host works. The included `.htaccess` handles browser-language redirection on Apache. For Netlify / Cloudflare Pages / Vercel, translate the rules to a `_redirects` file.
+Any static host works. Upload the **contents** of `site/` to the root of the domain, and nothing else from the project. The included `site/.htaccess` handles browser-language redirection and the 404 page on Apache. For Netlify / Cloudflare Pages / Vercel, translate the rules to a `_redirects` file.
 
 ## License
 

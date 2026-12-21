@@ -40,7 +40,7 @@ tmp/
 draft/
 scratch/
 
-# ─── Image working directories (uncomment if you don't want
-# to commit AI-generation working folders) ───────────
-# images/Midjourney/
-# images/Nanobanana/
+# ─── Source files (see PROJECT_STRUCTURE.md) ──────────
+# Originals supplied by Philippe: never published, neither
+# on the server nor on GitHub.
+assets/

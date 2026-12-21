@@ -1,6 +1,6 @@
 # noth.ch — Design System
 
-Source of truth for the visual language of noth.ch. All values below are taken from [css/style.css](css/style.css); if the two ever disagree, the CSS wins and this file should be updated.
+Source of truth for the visual language of noth.ch. All values below are taken from [site/css/style.css](site/css/style.css); if the two ever disagree, the CSS wins and this file should be updated.
 
 **Mood:** dark, refined, restrained. Editorial rather than "web app". Few colours, lots of space, serif display type, small monospace labels, slow and soft motion. When in doubt, remove rather than add.
 
@@ -118,7 +118,7 @@ Corners are **square everywhere**. The only rounded elements are the avatar (cir
 - Hover: `grayscale(0%) contrast(1.05) brightness(1)` and `scale(1.03)`. The frame border warms to ember at 35 %.
 - Images sit on `--coal` inside a hairline-bordered frame with `overflow: hidden`.
 - Ratios: **4:5** for card images, **3:2** for gallery images.
-- Home card images are CSS backgrounds (`.img-translation`, `.img-travel`, `.img-hiking`, `.img-ai`) pointing to `images/*.jpg`. Swap the file or URL in the CSS, not in the HTML.
+- Home card images are CSS backgrounds (`.img-translation`, `.img-travel`, `.img-hiking`, `.img-ai`) pointing to `site/images/*.jpg`. Swap the file or URL in the CSS, not in the HTML.
 
 ---
 
@@ -149,8 +149,8 @@ Motion should be slow, soft and decorative. Nothing should bounce except the two
 
 ## 7. Brand assets
 
-- **Favicon** `assets/favicon.svg`: serif "n." on an `#0E0E10` rounded square (rx 3), `n` in bone, `.` in ember.
-- **Avatar**: `images/portrait-ia-small.jpg`, 36px circle, 1px border.
+- **Favicon** `site/images/favicon.svg`: serif "n." on an `#0E0E10` rounded square (rx 3), `n` in bone, `.` in ember.
+- **Avatar**: `site/images/portrait-ia-small.jpg`, 36px circle, 1px border.
 
 ---
 

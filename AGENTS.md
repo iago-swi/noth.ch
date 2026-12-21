@@ -4,18 +4,28 @@ This file provides guidance to Codex (Codex.ai/code) when working with code in t
 
 ## Project Overview
 
-**noth.ch** is a static multilingual personal portfolio website for Philippe Noth. Pure HTML + CSS — no build step, no JavaScript framework, no package manager. JavaScript is limited to the inline light/dark theme toggle in each page and the Google Analytics `gtag` snippet (all pages except `404.html`). `js/script.js` is an empty placeholder.
+**noth.ch** is a static multilingual personal portfolio website for Philippe Noth. Pure HTML + CSS — no build step, no JavaScript framework, no package manager. JavaScript is limited to the inline light/dark theme toggle in each page and the Google Analytics `gtag` snippet (all pages except `404.html`). `site/js/script.js` is an empty placeholder.
+
+## Project Layout
+
+The project follows [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md). Read it before adding, moving or deleting files. In short:
+
+- `site/`: the website itself. Only the **contents** of this folder are uploaded to the server (at the domain root). All paths below are inside `site/` unless stated otherwise.
+- `assets/`: source material supplied by Philippe (originals, raw photos, GPS tracks…). Never published, neither on the server nor on GitHub (it is in `.gitignore`). Never modify or rename files there.
+- `archive/`: things kept for reference only. The project must work without it. `archive/LISEZ-MOI.txt` describes its contents.
+- `docs/`: README screenshots and wireframes (published on GitHub, not on the server).
+- No `versions/` folder: versions are git tags and GitHub releases (see [VERSIONING.md](VERSIONING.md) and [CHANGELOG.md](CHANGELOG.md)).
 
 ## Development
 
-No build pipeline. Open files directly in a browser or serve with any static file server:
+No build pipeline. Open `site/index.html` directly in a browser or serve `site/` with any static file server:
 
 ```powershell
 # Serve locally with Python
-python -m http.server 8080
+python -m http.server 8080 --directory site
 
 # Or with Node (if installed)
-npx serve .
+npx serve site
 ```
 
 No linting, no test suite. Validate HTML at validator.w3.org if needed.
@@ -27,7 +37,7 @@ No linting, no test suite. Validate HTML at validator.w3.org if needed.
 All content is duplicated across four language folders:
 
 ```
-/en/   /fr/   /de/   /it/
+site/en/   site/fr/   site/de/   site/it/
   index.html
   translation_languages.html
   travel_photography.html
@@ -35,17 +45,17 @@ All content is duplicated across four language folders:
   ai_it_mathematics.html
 ```
 
-Language routing is handled by `.htaccess` via Apache `Accept-Language` detection (302 redirects). The root `index.html` is a standalone copy of the English homepage (root-relative links), served when the redirect doesn't apply (e.g. local servers, which ignore `.htaccess`). The real entry points are in `en/`, `fr/`, `de/`, `it/`. Keep the root `index.html` in sync with `en/index.html`.
+Language routing is handled by `.htaccess` via Apache `Accept-Language` detection (302 redirects). `site/index.html` is a standalone copy of the English homepage, served when the redirect doesn't apply (e.g. local servers, which ignore `.htaccess`). The real entry points are in `en/`, `fr/`, `de/`, `it/`. Keep `site/index.html` in sync with `site/en/index.html`.
 
 When editing content, changes must be propagated to all four language folders manually.
 
 ### Favicon
 
-The favicon lives at `assets/favicon.svg` — an "n." monogram on a `#0E0E10` rounded rectangle, with the period in `--ember` (`#C8A06B`) echoing the `noth.ch` title motif.
+The favicon lives at `site/images/favicon.svg` — an "n." monogram on a `#0E0E10` rounded rectangle, with the period in `--ember` (`#C8A06B`) echoing the `noth.ch` title motif.
 
 ### Single Stylesheet
 
-All styling lives in [css/style.css](css/style.css). No CSS framework. Structure:
+All styling lives in [site/css/style.css](site/css/style.css). No CSS framework. Structure:
 1. Reset + base
 2. CSS custom properties (design tokens)
 3. SVG film grain overlay (mix-blend-mode: screen)
@@ -81,11 +91,13 @@ Social icon tooltips are pure CSS via `::after` pseudo-elements using `data-tool
 
 ### HTML Conventions
 
-- `<body id="top">` on every language page (`en/`, `fr/`, `de/`, `it/`) — required for the footer `↑` scroll anchor (`href="#top"`). The root `index.html` and `404.html` have no `↑` link and no `id="top"`.
+- Internal links are **relative** (`../fr/index.html`, `css/style.css`), so the site also works from disk or in a subfolder. Only exception: `404.html` keeps root-relative links (`/css/style.css`), because the server shows it at any depth (e.g. for `/fr/missing`).
+
+- `<body id="top">` on every language page (`en/`, `fr/`, `de/`, `it/`) — required for the footer `↑` scroll anchor (`href="#top"`). `site/index.html` and `404.html` have no `↑` link and no `id="top"`.
 - Footer copyright: `noth<span class="ember">.</span>ch` — the ember dot is part of the brand.
-- All language pages and the root `index.html` (`og:url` = `https://noth.ch/`) include Open Graph meta tags (`og:title`, `og:description`, `og:type`, `og:url`). `404.html` doesn't.
+- All language pages and `site/index.html` (`og:url` = `https://noth.ch/`) include Open Graph meta tags (`og:title`, `og:description`, `og:type`, `og:url`). `404.html` doesn't.
 - Language-specific back-link text: EN "← All interests" · FR "← Tous les intérêts" · DE "← Alle Interessen" · IT "← Tutti gli interessi".
 
 ### Images
 
-Content images are referenced via CSS background-image classes (`.img-translation`, `.img-travel`, `.img-hiking`, `.img-ai`) and `<img>` tags. Image files live in `images/`. Card images can be swapped in those CSS classes (local file or URL) without touching HTML.
+Content images are referenced via CSS background-image classes (`.img-translation`, `.img-travel`, `.img-hiking`, `.img-ai`) and `<img>` tags. Image files live in `site/images/`: reduced, web-ready copies with personal data (EXIF/GPS) removed. Originals belong in `assets/`. Card images can be swapped in those CSS classes (local file or URL) without touching HTML.
