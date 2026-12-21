@@ -11,7 +11,8 @@ noth.ch is a single product. Versions follow MAJOR.MINOR.PATCH.
 - PATCH: a visible fix or small adjustment
   (typos, wording, a broken link, an image swap, a style fix).
 - Documentation only (README, CLAUDE.md, AGENTS.md, design-system.md,
-  FAQ.md, VERSIONING.md, docs/): no version, no tag, no release.
+  PROJECT_STRUCTURE.md, VERSIONING.md, docs/, archive/): no version,
+  no tag, no release. Anything inside site/ is not documentation.
 
 Each version has a section in CHANGELOG.md (newest first), a git tag
 vX.Y.Z on the merge commit in `main`, and a GitHub release whose notes
