@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.0.1, 24 décembre 2026
+
+- Le pied de chaque page indique la version du site et son année, à la place de la date de mai 2026.
+
 ## 1.0.0, 21 décembre 2026
 
 Première version numérotée du site : c'est la base pour les suivantes.
