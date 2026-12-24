@@ -27,7 +27,9 @@ Nobody commits or pushes directly on `main`.
 1. Bring `main` up to date locally.
 2. Create a branch from it: `release/noth-ch-vX.Y.Z` for a version,
    `docs/<short-name>` for a documentation-only change.
-3. Commit on that branch under the owner's own Git identity, with a
+3. For a version, add its section to CHANGELOG.md and put its number
+   in the footer of every page (`noth.ch vX.Y.Z, YYYY`).
+   Commit on that branch under the owner's own Git identity, with a
    plain message and no attribution lines.
 4. Push the branch and open a pull request with `gh pr create`.
    Title: the version number and a few words. Body: the changelog

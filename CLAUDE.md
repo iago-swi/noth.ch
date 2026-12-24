@@ -94,7 +94,7 @@ Social icon tooltips are pure CSS via `::after` pseudo-elements using `data-tool
 - Internal links are **relative** (`../fr/index.html`, `css/style.css`), so the site also works from disk or in a subfolder. Only exception: `404.html` keeps root-relative links (`/css/style.css`), because the server shows it at any depth (e.g. for `/fr/missing`).
 
 - `<body id="top">` on every language page (`en/`, `fr/`, `de/`, `it/`) — required for the footer `↑` scroll anchor (`href="#top"`). `site/index.html` and `404.html` have no `↑` link and no `id="top"`.
-- Footer copyright: `noth<span class="ember">.</span>ch` — the ember dot is part of the brand.
+- Footer: `noth<span class="ember">.</span>ch vX.Y.Z, YYYY` on all 22 pages, `site/index.html` and `404.html` included. The ember dot is part of the brand. The version is the latest one in `CHANGELOG.md`: update it on every page with each new version.
 - All language pages and `site/index.html` (`og:url` = `https://noth.ch/`) include Open Graph meta tags (`og:title`, `og:description`, `og:type`, `og:url`). `404.html` doesn't.
 - Language-specific back-link text: EN "← All interests" · FR "← Tous les intérêts" · DE "← Alle Interessen" · IT "← Tutti gli interessi".
 
