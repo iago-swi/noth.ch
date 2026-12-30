@@ -10,7 +10,7 @@ noth.ch is a single product. Versions follow MAJOR.MINOR.PATCH.
   (a new page, section, language or feature).
 - PATCH: a visible fix or small adjustment
   (typos, wording, a broken link, an image swap, a style fix).
-- Documentation only (README, CLAUDE.md, AGENTS.md, design-system.md,
+- Documentation only (README, CLAUDE.md, AGENTS.md, DESIGN_SYSTEM.md,
   PROJECT_STRUCTURE.md, VERSIONING.md, docs/, archive/): no version,
   no tag, no release. Anything inside site/ is not documentation.
 

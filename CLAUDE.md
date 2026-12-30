@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 The project follows [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md). Read it before adding, moving or deleting files. In short:
 
 - `site/`: the website itself. Only the **contents** of this folder are uploaded to the server (at the domain root). All paths below are inside `site/` unless stated otherwise.
-- `assets/`: source material supplied by Philippe (originals, raw photos, GPS tracks…). Never published, neither on the server nor on GitHub (it is in `.gitignore`). Never modify or rename files there.
+- `assets/`: source material. `assets/input/` holds what Philippe supplies (originals, raw photos, GPS tracks…): never modify, rename or add files there. `assets/generated/` holds full-size originals made by an image tool, each listed in `assets/generated/SOURCES.md`. Never published, neither on the server nor on GitHub (it is in `.gitignore`).
 - `archive/`: things kept for reference only. The project must work without it. `archive/LISEZ-MOI.txt` describes its contents.
 - `docs/`: README screenshots and wireframes (published on GitHub, not on the server).
 - No `versions/` folder: versions are git tags and GitHub releases (see [VERSIONING.md](VERSIONING.md) and [CHANGELOG.md](CHANGELOG.md)).
@@ -72,7 +72,7 @@ All styling lives in [site/css/style.css](site/css/style.css). No CSS framework.
 
 ### Design Tokens
 
-> **Full design system:** [design-system.md](design-system.md) covers colour (dark + light themes), typography, spacing, imagery, motion and a checklist for new components. Read it before any visual or CSS change, or before adding a new component.
+> **Full design system:** [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) covers colour (dark + light themes), typography, spacing, imagery, motion and a checklist for new components. Read it before any visual or CSS change, or before adding a new component.
 
 ```css
 --ink:   #0E0E10  /* charcoal background */

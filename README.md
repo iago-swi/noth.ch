@@ -20,7 +20,7 @@ Static, multilingual (EN / FR / DE / IT), no framework, no build step. Pure HTML
 
 Dark, refined, restrained. Charcoal `#0E0E10` background with a subtle warm glow at the top of the page. Cormorant Garamond serif for the display name and card titles (its italic ampersands are the visual signature), Inter for body, JetBrains Mono for small uppercase labels. A muted brass accent (`#C8A06B`) for the period in `noth.ch`, italic `&` separators, hover states and focus outlines. A warm, light theme (`#F4F1EB`) is available via the toggle in the header.
 
-The full design system (tokens for both themes, type scale, spacing, imagery, motion, and a checklist for new components) is documented in [design-system.md](design-system.md).
+The full design system (tokens for both themes, type scale, spacing, imagery, motion, and a checklist for new components) is documented in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md).
 
 ## Layout
 
@@ -63,7 +63,7 @@ The project follows [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md): the website li
 ├── CHANGELOG.md            # Version history, newest first
 ├── VERSIONING.md           # How versions are numbered and published
 ├── PROJECT_STRUCTURE.md    # How the project's files are organised
-├── design-system.md        # Design reference (tokens, type, spacing, motion)
+├── DESIGN_SYSTEM.md        # Design reference (tokens, type, spacing, motion)
 ├── CLAUDE.md / AGENTS.md   # Guidance for AI coding agents
 └── LICENSE
 ```
