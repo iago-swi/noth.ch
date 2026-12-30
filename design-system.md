@@ -163,7 +163,7 @@ Motion should be slow, soft and decorative. Nothing should bounce except the two
 
 ## 7. Brand assets
 
-- **Favicon** `site/images/favicon.svg`: serif "n." on an `#0E0E10` rounded square (rx 3), `n` in bone, `.` in ember.
+- **Favicon** `site/images/favicon.svg`: serif "n." on an `#0E0E10` rounded square (rx 3), `n` in bone, `.` in ember. The file is XML: no `--` inside its comments, or browsers reject it. Pages link it with a version (`favicon.svg?v=2`), to be raised when the file changes.
 - `site/favicon.ico` (16, 32 and 48px) and `site/apple-touch-icon.png` (180px, left square: iOS rounds it) are the same drawing, for programs that don't read SVG.
 - **Avatar**: `site/images/portrait-ia-small.webp`, 36px circle, 1px border. The file is 288px wide, enough for the hover zoom on a sharp screen.
 - **Sharing image** `site/images/og-image.jpg` (1200 × 630): the name, the title and the four card pictures, with no text to translate. Its source, `docs/og-image/og-image.html`, uses the site's stylesheet and says how to make the picture again.
