@@ -1,5 +1,16 @@
 # Journal des versions
 
+## 1.2.0, 30 décembre 2026
+
+- Les pages se chargent plus vite : les photos pèsent presque moitié moins, et le navigateur garde les images un mois en mémoire au lieu de les redemander.
+- Un lien vers noth.ch partagé dans une messagerie ou sur un réseau social s'affiche avec une image du site.
+- Le site a son icône sur l'écran d'accueil d'un iPhone ou d'un iPad, et dans les programmes qui ne lisaient pas l'ancienne.
+- En thème clair, la couleur d'accent et les petits textes gris sont un peu plus foncés, donc plus lisibles, surtout sur les fiches des livres.
+- Les lecteurs d'écran et le clavier s'y retrouvent mieux : titres dans l'ordre, zone de contenu principal, langues annoncées par leur nom, bouton de thème traduit qui indique son état, un seul lien par carte.
+- Sur grand écran, l'infobulle d'une icône s'affiche en entier, par-dessus la carte voisine. Elle apparaît aussi quand on atteint l'icône au clavier.
+- La langue active, en haut à droite, s'affiche dans un vrai caractère gras.
+- Les moteurs de recherche reçoivent la liste des pages du site et quelques informations sur son auteur.
+
 ## 1.1.0, 30 décembre 2026
 
 - Sur téléphone, la page d'accueil et la page Randonnée tiennent dans la largeur de l'écran : elles ne glissent plus de côté, et les deux livres s'affichent l'un sous l'autre.

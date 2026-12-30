@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The 20 pages of noth.ch, under the address each one declares as canonical.
+     A new page goes here too, once per language. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://noth.ch/en/</loc></url>
+  <url><loc>https://noth.ch/fr/</loc></url>
+  <url><loc>https://noth.ch/de/</loc></url>
+  <url><loc>https://noth.ch/it/</loc></url>
+  <url><loc>https://noth.ch/en/translation_languages.html</loc></url>
+  <url><loc>https://noth.ch/fr/translation_languages.html</loc></url>
+  <url><loc>https://noth.ch/de/translation_languages.html</loc></url>
+  <url><loc>https://noth.ch/it/translation_languages.html</loc></url>
+  <url><loc>https://noth.ch/en/travel_photography.html</loc></url>
+  <url><loc>https://noth.ch/fr/travel_photography.html</loc></url>
+  <url><loc>https://noth.ch/de/travel_photography.html</loc></url>
+  <url><loc>https://noth.ch/it/travel_photography.html</loc></url>
+  <url><loc>https://noth.ch/en/hiking_nature.html</loc></url>
+  <url><loc>https://noth.ch/fr/hiking_nature.html</loc></url>
+  <url><loc>https://noth.ch/de/hiking_nature.html</loc></url>
+  <url><loc>https://noth.ch/it/hiking_nature.html</loc></url>
+  <url><loc>https://noth.ch/en/ai_it_mathematics.html</loc></url>
+  <url><loc>https://noth.ch/fr/ai_it_mathematics.html</loc></url>
+  <url><loc>https://noth.ch/de/ai_it_mathematics.html</loc></url>
+  <url><loc>https://noth.ch/it/ai_it_mathematics.html</loc></url>
+</urlset>
