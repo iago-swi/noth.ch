@@ -53,8 +53,6 @@ The project follows [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md): the website li
 │   │   └── privacy.html    # What the site collects, with a switch to refuse analytics
 │   ├── css/
 │   │   └── style.css       # The single stylesheet
-│   ├── js/
-│   │   └── script.js       # Empty placeholder; the theme toggle is inline in each page
 │   ├── fonts/              # The four font files (.woff2) and their OFL licences
 │   └── images/             # Favicon, portrait, card images, book covers (web-ready WebP copies), sharing image
 ├── assets/                 # Source files (originals). Local only: not on GitHub, not on the server

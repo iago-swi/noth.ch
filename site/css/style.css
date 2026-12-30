@@ -41,7 +41,11 @@
 
 /* ============ RESET ============ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+/* Smooth scrolling for the "top" link, unless the visitor asked the system
+   for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 body {
   font-family: 'Inter', system-ui, sans-serif;
   background: var(--ink);
@@ -66,6 +70,8 @@ button { font: inherit; background: none; border: none; cursor: pointer; color: 
   --bone: #E8E4DC;
   --dust: #9A968D;
   --ember: #C8A06B;
+  /* Tells the browser which theme its own parts (scrollbar) should match. */
+  color-scheme: dark;
 }
 
 /* ============ SHARED ============ */
@@ -328,12 +334,16 @@ main {
   filter: grayscale(35%) contrast(1.05) brightness(0.9);
   transition: filter .7s ease, transform .7s ease;
 }
-.card:hover .card-img {
-  filter: grayscale(0%) contrast(1.05) brightness(1);
-  transform: scale(1.03);
-}
-.card:hover .card-frame {
-  border-color: rgba(200,160,107,0.35);
+/* Only where a pointer can hover: on a touch screen a hover state stays
+   stuck after the tap, and :active below already gives the feedback. */
+@media (hover: hover) {
+  .card:hover .card-img {
+    filter: grayscale(0%) contrast(1.05) brightness(1);
+    transform: scale(1.03);
+  }
+  .card:hover .card-frame {
+    border-color: rgba(200,160,107,0.35);
+  }
 }
 .card:active .card-img {
   filter: grayscale(0%) contrast(1.05) brightness(1);
@@ -353,10 +363,13 @@ main {
   position: absolute;
   top: 16px; left: 16px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(232,228,220,0.8);
+  /* The number sits on a photograph, in both themes: always light, with a
+     soft dark edge so that it stays readable on a pale picture. */
+  color: rgba(232,228,220,0.92);
+  text-shadow: 0 1px 3px rgba(14,14,16,0.75);
 }
 
 .img-translation { background-image: url('../images/translation-books.webp'); }
@@ -576,9 +589,6 @@ main {
 .card:nth-child(2) { animation-delay: 0.45s; }
 .card:nth-child(3) { animation-delay: 0.55s; }
 .card:nth-child(4) { animation-delay: 0.65s; }
-@media (prefers-reduced-motion: reduce) {
-  .eyebrow, .title, .intro p, .card { animation: none; }
-}
 
 /* ============ CARD LINK OVERLAY ============ */
 .card-img-overlay {
@@ -692,7 +702,7 @@ main {
 }
 .detail-tag {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dust);
@@ -749,7 +759,7 @@ main {
 }
 .book-card-meta {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--dust);
@@ -766,7 +776,7 @@ main {
   display: inline-block;
   margin-top: 12px;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ember);
@@ -820,14 +830,18 @@ main {
   --bone:  #18181C;
   --dust:  #69655F;
   --ember: #8B5A2A;
+  color-scheme: light;
 }
 [data-theme="light"] body {
   background: var(--ink);
   color: var(--bone);
 }
+/* Same grain as the dark theme, mirrored: dark specks multiplied onto the
+   light page. (White specks would leave it unchanged.) */
 [data-theme="light"] body::before {
+  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.04 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
   mix-blend-mode: multiply;
-  opacity: 0.2;
+  opacity: 0.5;
 }
 [data-theme="light"] .page {
   background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(139,90,42,0.07), transparent 60%);
@@ -843,11 +857,13 @@ main {
 [data-theme="light"] .card-frame {
   border-color: rgba(24,24,28,0.1);
 }
-[data-theme="light"] .card:hover .card-frame {
-  border-color: rgba(139,90,42,0.4);
+@media (hover: hover) {
+  [data-theme="light"] .card:hover .card-frame {
+    border-color: rgba(139,90,42,0.4);
+  }
 }
-[data-theme="light"] .card-number {
-  color: rgba(24,24,28,0.6);
+[data-theme="light"] .card:active .card-frame {
+  border-color: rgba(139,90,42,0.4);
 }
 [data-theme="light"] .card-socials {
   color: rgba(24,24,28,0.5);
@@ -882,4 +898,28 @@ main {
 }
 [data-theme="light"] .text-button:hover {
   border-color: var(--ember);
+}
+
+/* ============ REDUCED MOTION ============ */
+/* For visitors who asked their system for less motion. Hover and focus
+   still change colours, borders and filters; nothing fades up, slides,
+   grows or zooms into place. Last in the file, so that it wins over the
+   rules above. Every new animation or moving transition needs a line here. */
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow, .title, .intro p, .card { animation: none; }
+  .brand-avatar { transition: border-color .35s ease, box-shadow .35s ease; }
+  .theme-toggle svg { transition: none; }
+  .theme-toggle:hover svg,
+  .theme-toggle:active svg { transform: none; }
+  .social-icon { transition: color .2s ease; }
+  .social-icon:hover { transform: none; }
+  .card-img,
+  .detail-img img { transition: filter .7s ease; }
+  .card:hover .card-img,
+  .card:active .card-img,
+  .detail-img:hover img { transform: none; }
+  .ulink::after,
+  .lang-link:not(.active)::after,
+  .detail-nav a::after,
+  .book-card-link::after { transition: none; }
 }

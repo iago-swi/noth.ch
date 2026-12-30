@@ -33,7 +33,7 @@ Tokens are semantic, so components should only reference `var(--…)`. Hard-code
 ### Rules
 - Muted text is **always** `var(--dust)`. Never use raw `rgba(232,228,220,0.7)`.
 - Ember is an **accent**, not a fill: it marks the dot in `noth.ch`, italic `&` separators, hover states, focus outlines and inline links like `.book-card-link`. Never use it for large areas or body text.
-- In the light theme, `--ember` and `--dust` are as light as they may be: both give 4.6:1 on a book card, the least that its 10px text needs. Don't lighten them.
+- In the light theme, `--ember` and `--dust` are as light as they may be: both give 4.6:1 on a book card, the least that its small text needs. Don't lighten them.
 - Borders are hairlines (`1px`) in bone at low alpha:
   - `0.08` image frames · `0.10` footer rule, book card · `0.12` tags, book covers · `0.20` avatar
   - Hover border: `rgba(200,160,107,0.35)` (ember at 35 %). Light mode: `rgba(139,90,42,0.4)`.
@@ -42,7 +42,7 @@ Tokens are semantic, so components should only reference `var(--…)`. Hard-code
 
 ### Atmosphere
 - **Top glow:** `.page` background is `radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200,160,107,0.15), transparent 60%)`. In light mode it drops to `0.07` alpha.
-- **Film grain:** `body::before` is a fixed SVG `feTurbulence` noise layer with `mix-blend-mode: screen` and `opacity: 0.5`. Light mode uses `multiply` at `0.2`. It sits at `z-index: 1`, under `.page` (`z-index: 10`), and has `pointer-events: none`.
+- **Film grain:** `body::before` is a fixed SVG `feTurbulence` noise layer with `mix-blend-mode: screen` and `opacity: 0.5`. Light mode mirrors it: dark specks, `multiply`, the same `0.5` (white specks multiplied onto a light page would change nothing). It sits at `z-index: 1`, under `.page` (`z-index: 10`), and has `pointer-events: none`.
 
 ---
 
@@ -57,7 +57,7 @@ The files hold Latin characters only. Anything else, like the arrows (← →) a
 |--------|----------|------------------|
 | **Cormorant Garamond** (serif) | Display title, card titles, section `h2`, book titles (`h3`), brand name | weight **300**, `letter-spacing: -0.01em`, tight line-height (0.95 for display, 1.2 for headings) |
 | **Inter** (sans) | Body text, descriptions, tooltips | 13–17px, weight 300 for prose, line-height 1.5–1.8 |
-| **JetBrains Mono** | Eyebrows, labels, card numbers, nav links, tags, footer, meta | **10–12px, UPPERCASE**, `letter-spacing` 0.15–0.25em, colour `--dust` |
+| **JetBrains Mono** | Eyebrows, labels, card numbers, nav links, tags, footer, meta | **11–12px, UPPERCASE**, `letter-spacing` 0.15–0.25em, colour `--dust` |
 
 ### Type scale
 
@@ -71,7 +71,7 @@ The files hold Latin characters only. Anything else, like the arrows (← →) a
 | `.intro p` | 16px → 17px, line-height 1.7, weight 300, max-width 36rem |
 | `.detail-section p` | 15px, line-height 1.8, weight 300 |
 | `.card-desc` / `.book-card p` | 13px / 14px, `--dust` |
-| Mono labels | 12px (eyebrow, header, section-label) · 11px (footer, nav back-links) · 10px (card number, tags, book meta/link) |
+| Mono labels | 12px (eyebrow, header, section-label) · 11px (footer, nav back-links, card number, tags, book meta/link). Nothing is smaller than 11px. |
 | Active language (`.lang-link.active`) | 2.4rem, weight 700 — the one bold, oversized mono moment |
 | Other languages (`.lang-others .lang-link`) | 11px, stacked 24px apart |
 
@@ -101,7 +101,7 @@ Mobile-first, `min-width`: **640 / 768 / 1024 / 1280 px**. Two `max-width` helpe
 ### Card grid (home)
 - `.cards` is **CSS Grid**: 1 column → 2 columns (≥640) → 4 columns (≥1024). Gap `10px 24px`, then `10px 32px` on desktop.
 - Each `.card` spans 3 rows with `grid-template-rows: subgrid`, so the **title / image / footer rows line up across all cards** even when titles differ in length.
-- Card anatomy: `.card-body` (title link) → `.card-frame` (4:5 image + `.card-number` 01–04 at top-left 16px) → `.card-footer` (company + `.card-socials`). Card 04's footer is intentionally empty.
+- Card anatomy: `.card-body` (title link) → `.card-frame` (4:5 image + `.card-number` 01–04 at top-left 16px, light in both themes because it sits on the photo) → `.card-footer` (company + `.card-socials`). Card 04's footer is intentionally empty.
 
 ### Detail pages
 - `.detail-nav` (top back-link) → `.intro` → `.detail-content` → `.detail-nav.detail-nav-bottom` → footer.
@@ -110,10 +110,10 @@ Mobile-first, `min-width`: **640 / 768 / 1024 / 1280 px**. Two `max-width` helpe
 - Vertical rhythm: sections are 52px apart, `h2` → text 16px, paragraphs 14px apart, image rows have a 36px margin.
 - `.detail-img-row`: 2 columns, 16px gap, 3:2 images. It drops to 1 column below 640px.
 - `.book-cards-row`: 2 columns of `.book-card` (bordered, translucent coal fill, 110px floated cover). It drops to 1 column below 640px.
-- `.detail-tags`: flex-wrap chips, mono 10px, hairline border, `4px 10px` padding, **square corners**.
+- `.detail-tags`: flex-wrap chips, mono 11px, hairline border, `4px 10px` padding, **square corners**.
 
 ### Shape
-Corners are **square everywhere**. The only rounded elements are the avatar (circle), the tooltip (2px) and the favicon (3px). No shadows, except the avatar hover lift.
+Corners are **square everywhere**. The only rounded elements are the avatar (circle), the tooltip (2px) and the favicon (3px). No shadows, except the avatar hover lift and the soft dark edge that keeps the card number readable on a pale photo.
 
 ---
 
@@ -138,7 +138,7 @@ Corners are **square everywhere**. The only rounded elements are the avatar (cir
 | Springy scale (avatar ×2.6, theme icon ×2.4) | `.35s cubic-bezier(0.34, 1.56, 0.64, 1)`. Only inside `@media (hover: hover)`; `:active` uses a smaller scale (×1.9 / ×1.6) for touch |
 | Social icon hover | ember + `translateY(-1px)` |
 | Entrance | `fade-up` (10px) for eyebrow 0.05s → title 0.12s → intro p 0.22s; `card-in` (18px) staggered 0.35 / 0.45 / 0.55 / 0.65s; easing `cubic-bezier(0.22, 1, 0.36, 1)` |
-| Reduced motion | `prefers-reduced-motion: reduce` disables all entrance animations. Every new animation must be added to this guard. |
+| Reduced motion | One `prefers-reduced-motion: reduce` block, last in the stylesheet. It removes the entrance animations, smooth scrolling, the zooms (theme icon, card and gallery images), the icon lift and the growing underlines. Colours, borders and filters still change on hover, and the avatar still enlarges, at once. Every new animation or moving transition must be added to this block. |
 
 Motion should be slow, soft and decorative. Nothing should bounce except the two intentional "springy" hovers.
 
@@ -151,6 +151,7 @@ Motion should be slow, soft and decorative. Nothing should bounce except the two
 - Touch targets are at least 24 × 24px. The small language links get there with padding, and `.lang-others` takes the padding back with a negative margin of the same size, so the header keeps its height and the codes stay on the gutter.
 - Nothing may make the page wider than the screen. An element hidden with `opacity: 0` still counts, and a `1fr` grid column never gets narrower than a `nowrap` text inside it. Check 320px and 375px.
 - Hover-only effects that move or enlarge things are wrapped in `@media (hover: hover)`, with an `:active` fallback for touch.
+- Dark is the default theme whatever the visitor's system says: it is the site's signature, and the light theme is one click away. `color-scheme` is set next to the tokens so that the browser's own parts (scrollbar) match the theme.
 - Theme: a `.theme-toggle` sun/moon button. An inline `<head>` script applies `data-theme="light"` from `localStorage` **before paint** to avoid a flash, and a script at the end of `<body>` handles the toggle. The button's `aria-label` is translated and its `aria-pressed` follows the theme.
 - Text button (`.text-button`): mono 11px uppercase label in bone, hairline border at 25 % (30 % in the light theme), `12px 18px` padding, ember text and border on hover. Used once, for the analytics switch on the privacy page.
 - Footer links wrap: on a phone the three links take two lines.

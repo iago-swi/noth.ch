@@ -61,13 +61,13 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
 
 <div class="page">
 
   <!-- HEADER -->
   <header class="site-header">
-    <a href="#" class="brand">
+    <a href="en/index.html" class="brand">
       <img src="images/portrait-ia-small.webp" alt="Portrait" class="brand-avatar" width="36" height="36" />
       <div class="brand-info">
         <span>Philippe Noth</span>
@@ -95,7 +95,7 @@
 
   <!-- INTRO -->
   <section class="intro">
-    <span class="eyebrow">— Personal site · 2026</span>
+    <span class="eyebrow">— Personal site · <span id="year">2026</span></span>
     <h1 class="title">noth<span class="ember">.</span>ch</h1>
     <p>A small corner of the web for the things I spend my time on — language, light, mountains, and the math behind machines that learn.</p>
   </section>
@@ -108,7 +108,6 @@
       <article class="card">
         <div class="card-body">
           <h2 class="card-title"><a href="en/translation_languages.html" class="card-title-link">Translation <span class="italic ember">&amp;</span> Languages</a></h2>
-          <!-- <p class="card-desc">Words across borders, carefully.</p> -->
         </div>
         <div class="card-frame">
           <a href="en/translation_languages.html" class="card-img-overlay" tabindex="-1" aria-hidden="true"></a>
@@ -137,7 +136,6 @@
       <article class="card">
         <div class="card-body">
           <h2 class="card-title"><a href="en/travel_photography.html" class="card-title-link">Travel <span class="italic ember">&amp;</span> Photography</a></h2>
-          <!-- <p class="card-desc">Quiet places, framed slowly.</p> -->
         </div>
         <div class="card-frame">
           <a href="en/travel_photography.html" class="card-img-overlay" tabindex="-1" aria-hidden="true"></a>
@@ -165,11 +163,10 @@
         </div>
       </article>
 
-      <!-- 03: Hiking -->
+      <!-- 03: Hiking & Nature -->
       <article class="card">
         <div class="card-body">
           <h2 class="card-title"><a href="en/hiking_nature.html" class="card-title-link">Hiking <span class="italic ember">&amp;</span> Nature</a></h2>
-          <!-- <p class="card-desc">Long days, higher than the noise.</p> -->
         </div>
         <div class="card-frame">
           <a href="en/hiking_nature.html" class="card-img-overlay" tabindex="-1" aria-hidden="true"></a>
@@ -194,25 +191,19 @@
         </div>
       </article>
 
-      <!-- 04: AI & Mathematics -->
+      <!-- 04: AI, IT & Mathematics -->
       <article class="card">
         <div class="card-body">
           <h2 class="card-title"><a href="en/ai_it_mathematics.html" class="card-title-link">AI, IT <span class="italic ember">&amp;</span> Mathematics</a></h2>
-          <!-- <p class="card-desc">The structure underneath.</p> -->
         </div>
         <div class="card-frame">
           <a href="en/ai_it_mathematics.html" class="card-img-overlay" tabindex="-1" aria-hidden="true"></a>
           <div class="card-img img-ai"></div>
           <span class="card-number">04</span>
         </div>
-        <div class="card-socials">
-<!--             <a href="#" aria-label="Website" class="social-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3a14 14 0 010 18 M12 3a14 14 0 000 18"/></svg>
-            </a>
-            <a href="#" aria-label="Facebook" class="social-icon">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.56 9.88V14.9H7.9V12h2.54V9.8c0-2.5 1.5-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.9h-2.33v6.98A10 10 0 0022 12z"/></svg>
-            </a>
- -->        </div>
+        <div class="card-footer">
+          <div class="card-socials"></div>
+        </div>
       </article>
 
     </div>
@@ -223,17 +214,18 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-row">
-      <span>noth<span class="ember">.</span>ch v1.3.0, 2026</span>
+      <span>noth<span class="ember">.</span>ch v1.3.1, 2026</span>
       <div class="footer-links">
         <a href="mailto:contact@noth.ch" class="ulink">✉&thinsp;contact@noth.ch</a>
         <a href="en/privacy.html" class="ulink">Privacy</a>
-        <a href="#" class="ulink">↑ Top</a>
+        <a href="#top" class="ulink">↑ Top</a>
       </div>
     </div>
   </footer>
 
 </div>
 
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script>
 (function(){
   var h=document.documentElement,b=document.getElementById('theme-toggle');

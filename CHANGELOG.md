@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.3.1, 30 décembre 2026
+
+- Les plus petits textes (étiquettes, références des livres, numéros des cartes) passent de 10 à 11 px. Le numéro de chaque carte reste lisible sur les photos claires, dans les deux thèmes.
+- En thème clair, la barre de défilement est claire elle aussi, et le fond retrouve le léger grain du thème sombre.
+- Si votre appareil est réglé pour réduire les animations, le site n'anime plus rien : ni l'arrivée des éléments, ni le défilement doux, ni les zooms au survol.
+- Sur écran tactile, une carte ne reste plus colorée après avoir été touchée.
+- En page d'accueil, l'année affichée au-dessus du titre suit le calendrier.
+- Ménage : la page de secours à la racine est de nouveau identique à l'accueil anglais, et un fichier vide inutilisé est supprimé.
+
 ## 1.3.0, 30 décembre 2026
 
 - Nouvelle page Protection des données, dans les quatre langues, accessible depuis le pied de chaque page. Elle dit ce que le site collecte lors d'une visite, pourquoi, et quels sont vos droits.
