@@ -56,7 +56,7 @@ site/
 └── images/                Images du site, déjà réduites et sans données personnelles
 ```
 
-- **noth.ch :** `index.html` est une copie de l'accueil anglais, montrée quand la redirection ne s'applique pas. C'est `.htaccess` qui redirige selon la langue du navigateur, en plus de régler la page 404 d'imposer l'adresse `https://noth.ch` (sans `http://` ni `www.`), de fixer la durée de garde des fichiers par le navigateur et d'ajouter quelques en-têtes de sécurité. À la racine de `site/` se trouvent aussi `robots.txt`, `sitemap.xml`, `favicon.ico` et `apple-touch-icon.png` : les moteurs de recherche et les navigateurs les cherchent à cet endroit. `js/` ne contient qu'un fichier vide : les scripts sont dans les pages.
+- **noth.ch :** `index.html` est une copie de l'accueil anglais, montrée quand la redirection ne s'applique pas. C'est `.htaccess` qui redirige selon la langue du navigateur, en plus de régler la page 404 d'imposer l'adresse `https://noth.ch` (sans `http://` ni `www.`), de fixer la durée de garde des fichiers par le navigateur et d'ajouter quelques en-têtes de sécurité. `site/fonts/` contient les polices du site et leurs licences. À la racine de `site/` se trouvent aussi `robots.txt`, `sitemap.xml`, `favicon.ico` et `apple-touch-icon.png` : les moteurs de recherche et les navigateurs les cherchent à cet endroit. `js/` ne contient qu'un fichier vide : les scripts sont dans les pages.
 - Un site en une seule langue n'a pas de dossiers de langue : ses pages sont directement dans `site/`.
 
 ### `assets/` : ce que je fournis

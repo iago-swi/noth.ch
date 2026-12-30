@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 1.3.0, 30 décembre 2026
+
+- Nouvelle page Protection des données, dans les quatre langues, accessible depuis le pied de chaque page. Elle dit ce que le site collecte lors d'une visite, pourquoi, et quels sont vos droits.
+- Sur cette page, un bouton permet de refuser la mesure d'audience (Google Analytics) dans son navigateur. Une fois la mesure désactivée, plus rien n'est envoyé à Google.
+- Les polices de caractères viennent maintenant du site lui-même, et non plus des serveurs de Google. L'apparence ne change pas.
+
 ## 1.2.0, 30 décembre 2026
 
 - Les pages se chargent plus vite : les photos pèsent presque moitié moins, et le navigateur garde les images un mois en mémoire au lieu de les redemander.

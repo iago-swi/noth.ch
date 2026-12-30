@@ -2,7 +2,7 @@
 
 Personal portfolio site for [Philippe Noth](https://noth.ch) — freelance translator, hiker, photographer, and math enthusiast from Valais, Switzerland.
 
-Static, multilingual (EN / FR / DE / IT), no framework, no build step. Pure HTML and CSS, plus a few lines of inline vanilla JavaScript for the light/dark theme toggle and the Google Analytics snippet.
+Static, multilingual (EN / FR / DE / IT), no framework, no build step. Pure HTML and CSS, plus a few lines of inline vanilla JavaScript for the light/dark theme toggle, the Google Analytics loader and the analytics switch of the privacy page. Fonts are served by the site itself.
 
 ## Screenshots
 
@@ -49,11 +49,13 @@ The project follows [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md): the website li
 │   │   ├── translation_languages.html
 │   │   ├── travel_photography.html
 │   │   ├── hiking_nature.html
-│   │   └── ai_it_mathematics.html
+│   │   ├── ai_it_mathematics.html
+│   │   └── privacy.html    # What the site collects, with a switch to refuse analytics
 │   ├── css/
 │   │   └── style.css       # The single stylesheet
 │   ├── js/
 │   │   └── script.js       # Empty placeholder; the theme toggle is inline in each page
+│   ├── fonts/              # The four font files (.woff2) and their OFL licences
 │   └── images/             # Favicon, portrait, card images, book covers (web-ready WebP copies), sharing image
 ├── assets/                 # Source files (originals). Local only: not on GitHub, not on the server
 ├── archive/                # Kept for reference only (see archive/LISEZ-MOI.txt)

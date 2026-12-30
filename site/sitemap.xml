@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- The 20 pages of noth.ch, under the address each one declares as canonical.
+<!-- The 24 pages of noth.ch, under the address each one declares as canonical.
      A new page goes here too, once per language. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://noth.ch/en/</loc></url>
@@ -22,4 +22,8 @@
   <url><loc>https://noth.ch/fr/ai_it_mathematics.html</loc></url>
   <url><loc>https://noth.ch/de/ai_it_mathematics.html</loc></url>
   <url><loc>https://noth.ch/it/ai_it_mathematics.html</loc></url>
+  <url><loc>https://noth.ch/en/privacy.html</loc></url>
+  <url><loc>https://noth.ch/fr/privacy.html</loc></url>
+  <url><loc>https://noth.ch/de/privacy.html</loc></url>
+  <url><loc>https://noth.ch/it/privacy.html</loc></url>
 </urlset>
