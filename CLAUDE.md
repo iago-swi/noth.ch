@@ -54,6 +54,8 @@ When editing content, changes must be propagated to all four language folders ma
 
 The favicon lives at `site/images/favicon.svg` — an "n." monogram on a `#0E0E10` rounded rectangle, with the period in `--ember` (`#C8A06B`) echoing the `noth.ch` title motif. `site/favicon.ico` and `site/apple-touch-icon.png` are raster copies of the same drawing, for programs that don't read SVG; every page links the Apple icon.
 
+An SVG file is XML, and XML forbids `--` inside a comment: one such comment made every browser reject the favicon until v1.3.3. So never write a CSS variable name like `--ink` in an SVG comment, and after any change to the file check that it opens on its own in a browser. Pages link it as `favicon.svg?v=2`: browsers keep images for a month, so raise that number in the 26 pages whenever the file changes.
+
 ### Single Stylesheet
 
 All styling lives in [site/css/style.css](site/css/style.css). No CSS framework. Structure:

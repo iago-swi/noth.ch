@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 1.3.3, 30 décembre 2026
+
+- L'icône du site s'affiche enfin dans l'onglet du navigateur et dans les favoris. Le fichier contenait depuis l'origine une erreur qui le faisait rejeter par les navigateurs.
+
 ## 1.3.2, 30 décembre 2026
 
 - Les liens de langue (FR, EN, DE, IT) portent de nouveau le nom qui est affiché, ce dont ont besoin les personnes qui pilotent leur navigateur à la voix. Le nom complet de la langue apparaît en infobulle.
