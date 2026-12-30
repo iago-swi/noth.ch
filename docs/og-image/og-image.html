@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>noth.ch — sharing image, 1200 × 630</title>
+<!--
+  Source of site/images/og-image.jpg, the picture that messaging apps and
+  social networks show next to a link to noth.ch.
+
+  It uses the site's own stylesheet and card images, so it follows them when
+  they change. To make the picture again: open this file in a browser window
+  of exactly 1200 × 630 px, take a screenshot, and save it as a JPEG in
+  site/images/og-image.jpg. There is no text to translate: one picture
+  serves the four languages.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../site/css/style.css">
+<style>
+  html, body { width: 1200px; height: 630px; min-height: 0; overflow: hidden; }
+  .og {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 1200px;
+    height: 630px;
+    padding: 56px 64px 64px;
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200,160,107,0.15), transparent 60%);
+  }
+  /* Larger than on the site: the picture is often shown at a third of its size. */
+  .og .eyebrow { margin-bottom: 0; font-size: 20px; animation: none; }
+  .og .title { margin-top: 20px; font-size: 200px; animation: none; }
+  .og-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    width: 100%;
+    margin-top: auto;
+  }
+  .og-row .card-frame { aspect-ratio: 3 / 2; }
+</style>
+</head>
+<body>
+<div class="og">
+  <span class="eyebrow">Philippe Noth</span>
+  <div class="title">noth<span class="ember">.</span>ch</div>
+  <div class="og-row">
+    <div class="card-frame"><div class="card-img img-translation"></div></div>
+    <div class="card-frame"><div class="card-img img-travel"></div></div>
+    <div class="card-frame"><div class="card-img img-hiking"></div></div>
+    <div class="card-frame"><div class="card-img img-ai"></div></div>
+  </div>
+</div>
+</body>
+</html>

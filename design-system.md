@@ -25,17 +25,18 @@ Source of truth for the visual language of noth.ch. All values below are taken f
 | `--ink`   | `#F4F1EB` |
 | `--coal`  | `#E2DDD5` |
 | `--bone`  | `#18181C` |
-| `--dust`  | `#6B6760` |
-| `--ember` | `#A06830` |
+| `--dust`  | `#69655F` |
+| `--ember` | `#8B5A2A` |
 
 Tokens are semantic, so components should only reference `var(--…)`. Hard-coded rgba values exist only for **borders and translucent overlays**, and each one has a light-theme override at the end of the stylesheet.
 
 ### Rules
 - Muted text is **always** `var(--dust)`. Never use raw `rgba(232,228,220,0.7)`.
 - Ember is an **accent**, not a fill: it marks the dot in `noth.ch`, italic `&` separators, hover states, focus outlines and inline links like `.book-card-link`. Never use it for large areas or body text.
+- In the light theme, `--ember` and `--dust` are as light as they may be: both give 4.6:1 on a book card, the least that its 10px text needs. Don't lighten them.
 - Borders are hairlines (`1px`) in bone at low alpha:
   - `0.08` image frames · `0.10` footer rule, book card · `0.12` tags, book covers · `0.20` avatar
-  - Hover border: `rgba(200,160,107,0.35)` (ember at 35 %). Light mode: `rgba(160,104,48,0.4)`.
+  - Hover border: `rgba(200,160,107,0.35)` (ember at 35 %). Light mode: `rgba(139,90,42,0.4)`.
 - Long-form paragraphs on detail pages use bone at 80 % (`rgba(232,228,220,0.8)`); `<strong>` returns to full `--bone`.
 - Tooltip is the one exception: solid `#BB9761` background, black text.
 
@@ -48,11 +49,12 @@ Tokens are semantic, so components should only reference `var(--…)`. Hard-code
 ## 2. Typography
 
 Loaded from Google Fonts:
-`Cormorant Garamond` (300, 400, 500, italic 400) · `Inter` (300, 400, 500, 700) · `JetBrains Mono` (400, 500).
+`Cormorant Garamond` (300, italic 400) · `Inter` (300, 400, 500) · `JetBrains Mono` (400, 700).
+Only the weights the stylesheet uses. A weight that is used but not loaded is faked by the browser, which is why the active language code needs the real 700.
 
 | Family | Used for | Typical settings |
 |--------|----------|------------------|
-| **Cormorant Garamond** (serif) | Display title, card titles, section `h3`, book titles, brand name | weight **300**, `letter-spacing: -0.01em`, tight line-height (0.95 for display, 1.2 for headings) |
+| **Cormorant Garamond** (serif) | Display title, card titles, section `h2`, book titles (`h3`), brand name | weight **300**, `letter-spacing: -0.01em`, tight line-height (0.95 for display, 1.2 for headings) |
 | **Inter** (sans) | Body text, descriptions, tooltips | 13–17px, weight 300 for prose, line-height 1.5–1.8 |
 | **JetBrains Mono** | Eyebrows, labels, card numbers, nav links, tags, footer, meta | **10–12px, UPPERCASE**, `letter-spacing` 0.15–0.25em, colour `--dust` |
 
@@ -63,7 +65,7 @@ Loaded from Google Fonts:
 | `.title` (home display) | `clamp(3rem, 18vw, 10rem)` → 14vw (≥640) → 11vw (≥768) → 9rem (≥1024) → 11rem (≥1280); line-height 0.95 |
 | `.detail-title` | 10vw → 8vw → 6vw → 4.5rem (≥1024) |
 | `.card-title` | 24px → 26px (≥640) |
-| `.detail-section h3` | 26px |
+| `.detail-section h2` | 26px |
 | `.book-card-title` | 20px · `.book-card-sub` 15px italic serif, `--dust` |
 | `.intro p` | 16px → 17px, line-height 1.7, weight 300, max-width 36rem |
 | `.detail-section p` | 15px, line-height 1.8, weight 300 |
@@ -103,8 +105,8 @@ Mobile-first, `min-width`: **640 / 768 / 1024 / 1280 px**. Two `max-width` helpe
 ### Detail pages
 - `.detail-nav` (top back-link) → `.intro` → `.detail-content` → `.detail-nav.detail-nav-bottom` → footer.
 - `.detail-content` max-width is 760px, centred (`max-width: none` at ≥1024).
-- At ≥1024 only the image rows and book rows use that full width. Text (`h3`, `p` and `.detail-tags` directly inside `.detail-section`) stays in a centred column of `32rem`, about 70 characters per line, as in `.intro p`.
-- Vertical rhythm: sections are 52px apart, `h3` → text 16px, paragraphs 14px apart, image rows have a 36px margin.
+- At ≥1024 only the image rows and book rows use that full width. Text (`h2`, `p` and `.detail-tags` directly inside `.detail-section`) stays in a centred column of `32rem`, about 70 characters per line, as in `.intro p`.
+- Vertical rhythm: sections are 52px apart, `h2` → text 16px, paragraphs 14px apart, image rows have a 36px margin.
 - `.detail-img-row`: 2 columns, 16px gap, 3:2 images. It drops to 1 column below 640px.
 - `.book-cards-row`: 2 columns of `.book-card` (bordered, translucent coal fill, 110px floated cover). It drops to 1 column below 640px.
 - `.detail-tags`: flex-wrap chips, mono 10px, hairline border, `4px 10px` padding, **square corners**.
@@ -120,7 +122,8 @@ Corners are **square everywhere**. The only rounded elements are the avatar (cir
 - Hover: `grayscale(0%) contrast(1.05) brightness(1)` and `scale(1.03)`. The frame border warms to ember at 35 %.
 - Images sit on `--coal` inside a hairline-bordered frame with `overflow: hidden`.
 - Ratios: **4:5** for card images, **3:2** for gallery images.
-- Home card images are CSS backgrounds (`.img-translation`, `.img-travel`, `.img-hiking`, `.img-ai`) pointing to `site/images/*.jpg`. Swap the file or URL in the CSS, not in the HTML.
+- Home card images are CSS backgrounds (`.img-translation`, `.img-travel`, `.img-hiking`, `.img-ai`) pointing to `site/images/*.webp`. Swap the file or URL in the CSS, not in the HTML.
+- Format: WebP at quality 80, in sRGB, 900px wide for the photos, with no JPEG fallback. `<img>` tags carry `width` and `height`; those further down the page also have `loading="lazy"`.
 
 ---
 
@@ -143,18 +146,21 @@ Motion should be slow, soft and decorative. Nothing should bounce except the two
 ## 6. Interaction & accessibility
 
 - Focus: `:focus-visible { outline: 1px solid var(--ember); outline-offset: 3px; }`.
-- Tooltips: pure CSS, `.social-icon::after { content: attr(data-tooltip) }`, only inside `@media (hover: hover) and (min-width: 1024px)`. Below that width the icons sit against the page edge and there is no room for a tooltip.
+- Tooltips: pure CSS, `.social-icon::after { content: attr(data-tooltip) }`, only inside `@media (hover: hover) and (min-width: 1024px)`. Below that width the icons sit against the page edge and there is no room for a tooltip. A tooltip also shows on keyboard focus, and the card in use is lifted (`z-index: 1`) so that the next card does not cover it.
 - Touch targets are at least 24 × 24px. The small language links get there with padding, and `.lang-others` takes the padding back with a negative margin of the same size, so the header keeps its height and the codes stay on the gutter.
 - Nothing may make the page wider than the screen. An element hidden with `opacity: 0` still counts, and a `1fr` grid column never gets narrower than a `nowrap` text inside it. Check 320px and 375px.
 - Hover-only effects that move or enlarge things are wrapped in `@media (hover: hover)`, with an `:active` fallback for touch.
-- Theme: a `.theme-toggle` sun/moon button. An inline `<head>` script applies `data-theme="light"` from `localStorage` **before paint** to avoid a flash, and a script at the end of `<body>` handles the toggle.
+- Theme: a `.theme-toggle` sun/moon button. An inline `<head>` script applies `data-theme="light"` from `localStorage` **before paint** to avoid a flash, and a script at the end of `<body>` handles the toggle. The button's `aria-label` is translated and its `aria-pressed` follows the theme.
+- Structure: one `<main>` between header and footer, one `<nav>` (the language switch), headings in order: `h1` page title, `h2` cards or sections, `h3` book titles.
 
 ---
 
 ## 7. Brand assets
 
 - **Favicon** `site/images/favicon.svg`: serif "n." on an `#0E0E10` rounded square (rx 3), `n` in bone, `.` in ember.
-- **Avatar**: `site/images/portrait-ia-small.jpg`, 36px circle, 1px border.
+- `site/favicon.ico` (16, 32 and 48px) and `site/apple-touch-icon.png` (180px, left square: iOS rounds it) are the same drawing, for programs that don't read SVG.
+- **Avatar**: `site/images/portrait-ia-small.webp`, 36px circle, 1px border. The file is 288px wide, enough for the hover zoom on a sharp screen.
+- **Sharing image** `site/images/og-image.jpg` (1200 × 630): the name, the title and the four card pictures, with no text to translate. Its source, `docs/og-image/og-image.html`, uses the site's stylesheet and says how to make the picture again.
 
 ---
 

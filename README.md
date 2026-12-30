@@ -39,7 +39,11 @@ The project follows [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md): the website li
 ├── site/                   # The website: its contents are what gets uploaded
 │   ├── index.html          # English homepage (fallback when the .htaccess redirect doesn't apply)
 │   ├── 404.html
-│   ├── .htaccess           # Apache: https and no-www redirects, language redirect (Accept-Language → /fr/, /de/, /it/, else /en/), 404
+│   ├── .htaccess           # Apache: https and no-www redirects, language redirect (Accept-Language → /fr/, /de/, /it/, else /en/), cache, security headers, 404
+│   ├── robots.txt          # Points search engines to the sitemap
+│   ├── sitemap.xml         # The 20 language pages
+│   ├── favicon.ico         # Icon for programs that don't read the SVG one
+│   ├── apple-touch-icon.png  # Icon for the iPhone and iPad home screen
 │   ├── en/  fr/  de/  it/  # One folder per language, mirrored content
 │   │   ├── index.html
 │   │   ├── translation_languages.html
@@ -50,7 +54,7 @@ The project follows [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md): the website li
 │   │   └── style.css       # The single stylesheet
 │   ├── js/
 │   │   └── script.js       # Empty placeholder; the theme toggle is inline in each page
-│   └── images/             # Favicon, portrait, card images, book covers (web-ready copies)
+│   └── images/             # Favicon, portrait, card images, book covers (web-ready WebP copies), sharing image
 ├── assets/                 # Source files (originals). Local only: not on GitHub, not on the server
 ├── archive/                # Kept for reference only (see archive/LISEZ-MOI.txt)
 ├── docs/
@@ -95,7 +99,7 @@ Mobile-first `min-width` breakpoints at 640 / 768 / 1024 / 1280 px. They widen t
 
 ## Deployment
 
-Any static host works. Upload the **contents** of `site/` to the root of the domain, and nothing else from the project. The included `site/.htaccess` handles the redirects to `https://noth.ch` (from `http://` and from `www.`), browser-language redirection and the 404 page on Apache. For Netlify / Cloudflare Pages / Vercel, translate the rules to a `_redirects` file.
+Any static host works. Upload the **contents** of `site/` to the root of the domain, and nothing else from the project. The included `site/.htaccess` handles the redirects to `https://noth.ch` (from `http://` and from `www.`), browser-language redirection, the browser cache, a few security headers and the 404 page on Apache. For Netlify / Cloudflare Pages / Vercel, translate the rules to a `_redirects` file.
 
 ## License
 

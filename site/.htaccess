@@ -46,5 +46,41 @@ RewriteRule ^ /it/ [R=302,L]
 RewriteCond %{REQUEST_URI} ^/?$
 RewriteRule ^ /en/ [R=302,L]
 
+# ── File types ───────────────────────────────────────────────────────────────
+# Tells older Apache setups what a .webp file is. Without it they could send
+# the photos as unnamed data, and some browsers would not show them.
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+</IfModule>
+
+# ── Browser cache ────────────────────────────────────────────────────────────
+# Pages, the stylesheet and everything not listed below: the browser keeps a
+# copy but asks each time whether it is still the right one (a very short
+# exchange), so a new version of the site shows at once.
+# Images and icons: kept for a month without asking. To replace one sooner
+# than that, give the new file a new name.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 0 seconds"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType image/vnd.microsoft.icon "access plus 1 month"
+</IfModule>
+
+# ── Security headers ─────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  # Take the announced file type at its word, no guessing.
+  Header always set X-Content-Type-Options "nosniff"
+  # Other sites learn that a visitor came from noth.ch, not from which page.
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # The site cannot be shown inside a frame on another site.
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # No page uses these device features, so none may ask for them.
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
 # ── Custom 404 page ───────────────────────────────────────────────────────────
 ErrorDocument 404 /404.html
