@@ -1,5 +1,14 @@
 # Journal des versions
 
+## 1.1.0, 30 décembre 2026
+
+- Sur téléphone, la page d'accueil et la page Randonnée tiennent dans la largeur de l'écran : elles ne glissent plus de côté, et les deux livres s'affichent l'un sous l'autre.
+- Sur grand écran, le texte des pages de détail se lit dans une colonne centrée plus étroite, d'environ 70 caractères par ligne. Les images et les livres gardent toute la largeur.
+- Les autres langues, en haut à droite, sont plus espacées et plus faciles à toucher du doigt.
+- Le site s'ouvre toujours en connexion chiffrée (https) et sous une seule adresse, noth.ch, sans le préfixe www.
+- Chaque page indique aux moteurs de recherche ses versions dans les quatre langues. L'onglet de la page d'accueil affiche maintenant le nom Philippe Noth et les quatre centres d'intérêt, plus seulement noth.ch.
+- Les infobulles des icônes (sites et réseaux sociaux) n'apparaissent plus qu'à la souris, sur grand écran : sur téléphone, elles élargissaient la page.
+
 ## 1.0.1, 24 décembre 2026
 
 - Le pied de chaque page indique la version du site et son année, à la place de la date de mai 2026.

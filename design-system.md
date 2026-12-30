@@ -70,6 +70,7 @@ Loaded from Google Fonts:
 | `.card-desc` / `.book-card p` | 13px / 14px, `--dust` |
 | Mono labels | 12px (eyebrow, header, section-label) · 11px (footer, nav back-links) · 10px (card number, tags, book meta/link) |
 | Active language (`.lang-link.active`) | 2.4rem, weight 700 — the one bold, oversized mono moment |
+| Other languages (`.lang-others .lang-link`) | 11px, stacked 24px apart |
 
 ### Signature details
 - **Italic ampersand:** `&` in titles is wrapped in `.italic` (often also `.ember`). The Cormorant italic `&` is the visual signature of the site.
@@ -102,9 +103,10 @@ Mobile-first, `min-width`: **640 / 768 / 1024 / 1280 px**. Two `max-width` helpe
 ### Detail pages
 - `.detail-nav` (top back-link) → `.intro` → `.detail-content` → `.detail-nav.detail-nav-bottom` → footer.
 - `.detail-content` max-width is 760px, centred (`max-width: none` at ≥1024).
+- At ≥1024 only the image rows and book rows use that full width. Text (`h3`, `p` and `.detail-tags` directly inside `.detail-section`) stays in a centred column of `32rem`, about 70 characters per line, as in `.intro p`.
 - Vertical rhythm: sections are 52px apart, `h3` → text 16px, paragraphs 14px apart, image rows have a 36px margin.
 - `.detail-img-row`: 2 columns, 16px gap, 3:2 images. It drops to 1 column below 640px.
-- `.book-cards-row`: 2 columns of `.book-card` (bordered, translucent coal fill, 110px floated cover).
+- `.book-cards-row`: 2 columns of `.book-card` (bordered, translucent coal fill, 110px floated cover). It drops to 1 column below 640px.
 - `.detail-tags`: flex-wrap chips, mono 10px, hairline border, `4px 10px` padding, **square corners**.
 
 ### Shape
@@ -141,7 +143,9 @@ Motion should be slow, soft and decorative. Nothing should bounce except the two
 ## 6. Interaction & accessibility
 
 - Focus: `:focus-visible { outline: 1px solid var(--ember); outline-offset: 3px; }`.
-- Tooltips: pure CSS, `.social-icon::after { content: attr(data-tooltip) }`.
+- Tooltips: pure CSS, `.social-icon::after { content: attr(data-tooltip) }`, only inside `@media (hover: hover) and (min-width: 1024px)`. Below that width the icons sit against the page edge and there is no room for a tooltip.
+- Touch targets are at least 24 × 24px. The small language links get there with padding, and `.lang-others` takes the padding back with a negative margin of the same size, so the header keeps its height and the codes stay on the gutter.
+- Nothing may make the page wider than the screen. An element hidden with `opacity: 0` still counts, and a `1fr` grid column never gets narrower than a `nowrap` text inside it. Check 320px and 375px.
 - Hover-only effects that move or enlarge things are wrapped in `@media (hover: hover)`, with an `:active` fallback for touch.
 - Theme: a `.theme-toggle` sun/moon button. An inline `<head>` script applies `data-theme="light"` from `localStorage` **before paint** to avoid a flash, and a script at the end of `<body>` handles the toggle.
 

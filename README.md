@@ -39,7 +39,7 @@ The project follows [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md): the website li
 ├── site/                   # The website: its contents are what gets uploaded
 │   ├── index.html          # English homepage (fallback when the .htaccess redirect doesn't apply)
 │   ├── 404.html
-│   ├── .htaccess           # Apache language redirect (Accept-Language → /fr/, /de/, /it/, else /en/) + 404
+│   ├── .htaccess           # Apache: https and no-www redirects, language redirect (Accept-Language → /fr/, /de/, /it/, else /en/), 404
 │   ├── en/  fr/  de/  it/  # One folder per language, mirrored content
 │   │   ├── index.html
 │   │   ├── translation_languages.html
@@ -87,7 +87,7 @@ Then open <http://localhost:8080>. Local servers ignore `.htaccess`, so the root
 - Hover underline animation on footer, navigation and language links.
 - The portrait avatar in the header scales to 2.6× on hover, with a soft drop shadow.
 - The light/dark choice is saved in `localStorage` and applied before the first paint, so there is no flash on page load.
-- Pure-CSS tooltips on the social icons.
+- Pure-CSS tooltips on the social icons (with a mouse, from 1024 px).
 
 ## Responsive breakpoints
 
@@ -95,7 +95,7 @@ Mobile-first `min-width` breakpoints at 640 / 768 / 1024 / 1280 px. They widen t
 
 ## Deployment
 
-Any static host works. Upload the **contents** of `site/` to the root of the domain, and nothing else from the project. The included `site/.htaccess` handles browser-language redirection and the 404 page on Apache. For Netlify / Cloudflare Pages / Vercel, translate the rules to a `_redirects` file.
+Any static host works. Upload the **contents** of `site/` to the root of the domain, and nothing else from the project. The included `site/.htaccess` handles the redirects to `https://noth.ch` (from `http://` and from `www.`), browser-language redirection and the 404 page on Apache. For Netlify / Cloudflare Pages / Vercel, translate the rules to a `_redirects` file.
 
 ## License
 
