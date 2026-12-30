@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 1.3.2, 30 décembre 2026
+
+- Les liens de langue (FR, EN, DE, IT) portent de nouveau le nom qui est affiché, ce dont ont besoin les personnes qui pilotent leur navigateur à la voix. Le nom complet de la langue apparaît en infobulle.
+- Sur la page Traduction, les liens vers valaistraductions.ch et LinkedIn sont en gras, comme les autres liens du texte : on voit maintenant qu'ils sont cliquables.
+
 ## 1.3.1, 30 décembre 2026
 
 - Les plus petits textes (étiquettes, références des livres, numéros des cartes) passent de 10 à 11 px. Le numéro de chaque carte reste lisible sur les photos claires, dans les deux thèmes.

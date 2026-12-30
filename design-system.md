@@ -155,6 +155,8 @@ Motion should be slow, soft and decorative. Nothing should bounce except the two
 - Theme: a `.theme-toggle` sun/moon button. An inline `<head>` script applies `data-theme="light"` from `localStorage` **before paint** to avoid a flash, and a script at the end of `<body>` handles the toggle. The button's `aria-label` is translated and its `aria-pressed` follows the theme.
 - Text button (`.text-button`): mono 11px uppercase label in bone, hairline border at 25 % (30 % in the light theme), `12px 18px` padding, ember text and border on hover. Used once, for the analytics switch on the privacy page.
 - Footer links wrap: on a phone the three links take two lines.
+- Links in running text are bold (`<a class="ulink"><strong>…</strong></a>`). They have the colour of the text and their underline only appears on hover, so without the bold nothing shows that they are links.
+- `aria-label` only on controls without visible text (theme button, social icons). The language codes keep their visible text as their name and give the full language name in `title`.
 - Structure: one `<main>` between header and footer, one `<nav>` (the language switch), headings in order: `h1` page title, `h2` cards or sections, `h3` book titles.
 
 ---
