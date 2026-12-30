@@ -100,7 +100,7 @@
 
   <!-- INTRO -->
   <section class="intro">
-    <span class="eyebrow">— Sito personale · 2026</span>
+    <span class="eyebrow">— Sito personale · <span id="year">2026</span></span>
     <h1 class="title">noth<span class="ember">.</span>ch</h1>
     <p>Un piccolo angolo del web per le cose a cui dedico il mio tempo — la lingua, la luce, le montagne e la matematica dietro le macchine che imparano.</p>
   </section>
@@ -223,7 +223,7 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-row">
-      <span>noth<span class="ember">.</span>ch v1.3.0, 2026</span>
+      <span>noth<span class="ember">.</span>ch v1.3.1, 2026</span>
       <div class="footer-links">
         <a href="mailto:contact@noth.ch" class="ulink">✉&thinsp;contact@noth.ch</a>
         <a href="privacy.html" class="ulink">Protezione dei dati</a>
@@ -234,6 +234,7 @@
 
 </div>
 
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
 <script>
 (function(){
   var h=document.documentElement,b=document.getElementById('theme-toggle');

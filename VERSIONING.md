@@ -28,7 +28,11 @@ Nobody commits or pushes directly on `main`.
 2. Create a branch from it: `release/noth-ch-vX.Y.Z` for a version,
    `docs/<short-name>` for a documentation-only change.
 3. For a version, add its section to CHANGELOG.md and put its number
-   in the footer of every page (`noth.ch vX.Y.Z, YYYY`).
+   in the footer of every page (`noth.ch vX.Y.Z, YYYY`). For the first
+   version of a new year, also update the year written in the surtitle
+   of the five home pages (`<span id="year">`): a script shows the
+   current year, and the written one is what a visitor without
+   JavaScript sees.
    Commit on that branch under the owner's own Git identity, with a
    plain message and no attribution lines.
 4. Push the branch and open a pull request with `gh pr create`.
