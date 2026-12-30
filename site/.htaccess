@@ -1,28 +1,50 @@
 RewriteEngine On
 RewriteBase /
 
+# ── One address per page: https://noth.ch ────────────────────────────────────
+# Without these two rules every page answers under four addresses (http or
+# https, with or without www). They send the other three to the fourth, with
+# a permanent redirect (301), so visitors are always on the encrypted site
+# and search engines see each page once.
+
+# www → bare domain. Goes straight to https, so http://www takes one hop.
+RewriteCond %{HTTP_HOST} ^www\.noth\.ch [NC]
+RewriteRule ^ https://noth.ch%{REQUEST_URI} [R=301,L]
+
+# http → https. The host may end the encrypted connection on a proxy in front
+# of Apache, in which case %{HTTPS} stays "off" and the proxy says "https" in
+# X-Forwarded-Proto. Redirect only when no test sees https: a request that is
+# already encrypted can then never be redirected again (no loop).
+RewriteCond %{HTTPS} !=on
+RewriteCond %{REQUEST_SCHEME} !=https
+RewriteCond %{ENV:HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
 # ── Language redirect (root only) ────────────────────────────────────────────
 # Reads the browser's Accept-Language header (e.g. "fr-CH,fr;q=0.9,en;q=0.8")
 # ^fr / ^de / ^it matches if that language is the highest-priority preference.
 # Rules are checked in order; first match wins. R=302 (not 301) so browsers
 # don't permanently cache the redirect if the user changes their language.
+# The target is the folder (/fr/), the address each page declares as its
+# canonical one; the server shows index.html there.
 
 # Language detection — redirect root to matching subfolder
 RewriteCond %{REQUEST_URI} ^/?$
 RewriteCond %{HTTP:Accept-Language} ^fr [NC]
-RewriteRule ^ /fr/index.html [R=302,L]
+RewriteRule ^ /fr/ [R=302,L]
 
 RewriteCond %{REQUEST_URI} ^/?$
 RewriteCond %{HTTP:Accept-Language} ^de [NC]
-RewriteRule ^ /de/index.html [R=302,L]
+RewriteRule ^ /de/ [R=302,L]
 
 RewriteCond %{REQUEST_URI} ^/?$
 RewriteCond %{HTTP:Accept-Language} ^it [NC]
-RewriteRule ^ /it/index.html [R=302,L]
+RewriteRule ^ /it/ [R=302,L]
 
 # Default fallback → English
 RewriteCond %{REQUEST_URI} ^/?$
-RewriteRule ^ /en/index.html [R=302,L]
+RewriteRule ^ /en/ [R=302,L]
 
 # ── Custom 404 page ───────────────────────────────────────────────────────────
 ErrorDocument 404 /404.html

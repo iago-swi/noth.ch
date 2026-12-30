@@ -177,9 +177,22 @@ body::before {
 .lang-others {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  font-size: 0.65rem;
+  /* Each link below is a 24px-high target, so the stack is 72px tall. The
+     negative margin gives back what the padding adds: the header keeps the
+     height of the brand (60px) and the codes stay on the page gutter. */
+  margin: -6px;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
+}
+.lang-others .lang-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 6px;
+}
+.lang-others .lang-link::after {
+  left: 6px; right: 6px; bottom: 1px;
 }
 
 /* ============ INTRO ============ */
@@ -335,26 +348,31 @@ body::before {
 }
 .social-icon svg { width: 18px; height: 18px; }
 .social-icon.youtube svg { width: 20px; height: 20px; }
-.social-icon::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  bottom: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: #BB9761;
-  color: #000;
-  padding: 3px 9px;
-  white-space: nowrap;
-  font-size: 0.72rem;
-  font-family: 'Inter', sans-serif;
-  font-weight: 500;
-  border-radius: 2px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
-  z-index: 10;
+/* Tooltip: only with a mouse, and only on the 4-column layout. Below 1024px
+   the icons sit against the page edge, and a tooltip there, even at
+   opacity 0, makes the page wider than the screen. */
+@media (hover: hover) and (min-width: 1024px) {
+  .social-icon::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #BB9761;
+    color: #000;
+    padding: 3px 9px;
+    white-space: nowrap;
+    font-size: 0.72rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 10;
+  }
+  .social-icon:hover::after { opacity: 1; }
 }
-.social-icon:hover::after { opacity: 1; }
 
 /* ============ FOOTER ============ */
 .site-footer {
@@ -693,6 +711,7 @@ body::before {
 
 @media (max-width: 639px) {
   .detail-img-row { grid-template-columns: 1fr; }
+  .book-cards-row { grid-template-columns: 1fr; }
 }
 @media (min-width: 640px) {
   .detail-nav  { padding: 20px 40px 0; }
@@ -706,6 +725,15 @@ body::before {
   .detail-nav   { padding: 40px 64px 0; }
   .detail-title { font-size: 4.5rem; }
   .detail-content { padding: 0 64px 48px; max-width: none; }
+  /* From here the content area is as wide as the page, for the image and
+     book rows. Text keeps a readable line length, centred like the intro. */
+  .detail-section > h3,
+  .detail-section > p,
+  .detail-section > .detail-tags {
+    max-width: 32rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* ============ LIGHT MODE ============ */
