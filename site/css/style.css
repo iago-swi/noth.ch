@@ -1,3 +1,44 @@
+/* ============ FONTS ============ */
+/* The site serves its own fonts (site/fonts/), so a visit tells no font
+   service anything. They are the Latin files of Google Fonts, with the same
+   character range: anything outside it, like the arrows and the envelope,
+   comes from a system font. Each face is declared with the weights the
+   stylesheet uses; the browser fakes the others (the italic words in the
+   light headings are meant to be the regular italic).
+   Licences: site/fonts/OFL-*.txt. */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/cormorant-garamond-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url('../fonts/inter-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ============ RESET ============ */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -409,8 +450,9 @@ main {
 }
 .footer-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
+  gap: 12px 24px;
 }
 .ulink { position: relative; transition: color .2s ease; }
 .ulink:hover { color: var(--bone); }
@@ -425,6 +467,22 @@ main {
   transition: transform .35s ease;
 }
 .ulink:hover::after { transform: scaleX(1); }
+
+/* ============ TEXT BUTTON ============ */
+.text-button {
+  padding: 12px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone);
+  border: 1px solid rgba(232,228,220,0.25);
+  transition: color .2s ease, border-color .2s ease;
+}
+.text-button:hover {
+  color: var(--ember);
+  border-color: var(--ember);
+}
 
 /* ============ 404 ============ */
 .not-found {
@@ -644,6 +702,9 @@ main {
 
 .nowrap { white-space: nowrap; }
 
+/* Privacy page: the state of audience measurement and its switch. */
+.analytics-control { margin-top: 24px; }
+
 .book-cards-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -744,7 +805,8 @@ main {
      book rows. Text keeps a readable line length, centred like the intro. */
   .detail-section > h2,
   .detail-section > p,
-  .detail-section > .detail-tags {
+  .detail-section > .detail-tags,
+  .detail-section > .analytics-control {
     max-width: 32rem;
     margin-left: auto;
     margin-right: auto;
@@ -814,4 +876,10 @@ main {
 }
 [data-theme="light"] .book-cover {
   border-color: rgba(24,24,28,0.15);
+}
+[data-theme="light"] .text-button {
+  border-color: rgba(24,24,28,0.3);
+}
+[data-theme="light"] .text-button:hover {
+  border-color: var(--ember);
 }

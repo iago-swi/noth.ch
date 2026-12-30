@@ -47,18 +47,20 @@ RewriteCond %{REQUEST_URI} ^/?$
 RewriteRule ^ /en/ [R=302,L]
 
 # ── File types ───────────────────────────────────────────────────────────────
-# Tells older Apache setups what a .webp file is. Without it they could send
-# the photos as unnamed data, and some browsers would not show them.
+# Tells older Apache setups what .webp and .woff2 files are. Without it they
+# could send photos and fonts as unnamed data, and some browsers would not
+# use them.
 <IfModule mod_mime.c>
   AddType image/webp .webp
+  AddType font/woff2 .woff2
 </IfModule>
 
 # ── Browser cache ────────────────────────────────────────────────────────────
 # Pages, the stylesheet and everything not listed below: the browser keeps a
 # copy but asks each time whether it is still the right one (a very short
 # exchange), so a new version of the site shows at once.
-# Images and icons: kept for a month without asking. To replace one sooner
-# than that, give the new file a new name.
+# Images, icons and fonts: kept for a month without asking. To replace one
+# sooner than that, give the new file a new name.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresDefault "access plus 0 seconds"
@@ -68,6 +70,7 @@ RewriteRule ^ /en/ [R=302,L]
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType image/x-icon "access plus 1 month"
   ExpiresByType image/vnd.microsoft.icon "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 month"
 </IfModule>
 
 # ── Security headers ─────────────────────────────────────────────────────────

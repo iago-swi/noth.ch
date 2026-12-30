@@ -48,9 +48,10 @@ Tokens are semantic, so components should only reference `var(--…)`. Hard-code
 
 ## 2. Typography
 
-Loaded from Google Fonts:
-`Cormorant Garamond` (300, italic 400) · `Inter` (300, 400, 500) · `JetBrains Mono` (400, 700).
-Only the weights the stylesheet uses. A weight that is used but not loaded is faked by the browser, which is why the active language code needs the real 700.
+Served by the site from `site/fonts/` and declared with `@font-face` at the top of the stylesheet:
+`Cormorant Garamond` (300, italic 400) · `Inter` (300 to 500) · `JetBrains Mono` (400 to 700).
+Only the weights the stylesheet uses. A weight that is used but not declared is faked by the browser, which is why the active language code needs the real 700, and why the italic words in the light headings stay the regular italic.
+The files hold Latin characters only. Anything else, like the arrows (← →) and the envelope (✉), comes from a system font.
 
 | Family | Used for | Typical settings |
 |--------|----------|------------------|
@@ -151,6 +152,8 @@ Motion should be slow, soft and decorative. Nothing should bounce except the two
 - Nothing may make the page wider than the screen. An element hidden with `opacity: 0` still counts, and a `1fr` grid column never gets narrower than a `nowrap` text inside it. Check 320px and 375px.
 - Hover-only effects that move or enlarge things are wrapped in `@media (hover: hover)`, with an `:active` fallback for touch.
 - Theme: a `.theme-toggle` sun/moon button. An inline `<head>` script applies `data-theme="light"` from `localStorage` **before paint** to avoid a flash, and a script at the end of `<body>` handles the toggle. The button's `aria-label` is translated and its `aria-pressed` follows the theme.
+- Text button (`.text-button`): mono 11px uppercase label in bone, hairline border at 25 % (30 % in the light theme), `12px 18px` padding, ember text and border on hover. Used once, for the analytics switch on the privacy page.
+- Footer links wrap: on a phone the three links take two lines.
 - Structure: one `<main>` between header and footer, one `<nav>` (the language switch), headings in order: `h1` page title, `h2` cards or sections, `h3` book titles.
 
 ---

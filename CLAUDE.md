@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**noth.ch** is a static multilingual personal portfolio website for Philippe Noth. Pure HTML + CSS — no build step, no JavaScript framework, no package manager. JavaScript is limited to the inline light/dark theme toggle in each page and the Google Analytics `gtag` snippet (all pages except `404.html`). `site/js/script.js` is an empty placeholder.
+**noth.ch** is a static multilingual personal portfolio website for Philippe Noth. Pure HTML + CSS — no build step, no JavaScript framework, no package manager. JavaScript is limited to the inline light/dark theme toggle in each page, the Google Analytics loader (all pages except `404.html`) and the analytics switch on the four privacy pages. `site/js/script.js` is an empty placeholder.
 
 ## Project Layout
 
@@ -43,6 +43,7 @@ site/en/   site/fr/   site/de/   site/it/
   travel_photography.html
   hiking_nature.html
   ai_it_mathematics.html
+  privacy.html
 ```
 
 Language routing is handled by `.htaccess` via Apache `Accept-Language` detection (302 redirects from `/` to `/en/`, `/fr/`, `/de/` or `/it/`). The same file sends `http://` and `www.` requests to `https://noth.ch` (301 redirects), sets the browser cache (pages and stylesheet checked at every visit, images kept a month) and adds a few security headers. `site/index.html` is a standalone copy of the English homepage, served when the redirect doesn't apply (e.g. local servers, which ignore `.htaccess`). The real entry points are in `en/`, `fr/`, `de/`, `it/`. Keep `site/index.html` in sync with `site/en/index.html`.
@@ -56,6 +57,7 @@ The favicon lives at `site/images/favicon.svg` — an "n." monogram on a `#0E0E1
 ### Single Stylesheet
 
 All styling lives in [site/css/style.css](site/css/style.css). No CSS framework. Structure:
+0. `@font-face` rules for the fonts in `site/fonts/`
 1. Reset + base
 2. CSS custom properties (design tokens)
 3. SVG film grain overlay (mix-blend-mode: screen)
@@ -75,7 +77,7 @@ All styling lives in [site/css/style.css](site/css/style.css). No CSS framework.
 --ember: #C8A06B  /* brass accent (links, hover states) */
 ```
 
-Typography: Cormorant Garamond (display), Inter (body), JetBrains Mono (labels) — all from Google Fonts CDN. Only the weights the stylesheet uses are requested (Cormorant 300 and italic 400, Inter 300/400/500, JetBrains Mono 400/700): a weight that is used but not requested gets faked by the browser.
+Typography: Cormorant Garamond (display), Inter (body), JetBrains Mono (labels). The site serves them itself from `site/fonts/` (four `.woff2` files, Latin characters only, with their OFL licences next to them); nothing is loaded from Google Fonts. The `@font-face` rules declare only the weights the stylesheet uses (Cormorant 300 and italic 400, Inter 300 to 500, JetBrains Mono 400 to 700): a weight that is used but not declared gets faked by the browser.
 
 Muted text uses `var(--dust)` throughout — do not use raw `rgba(232,228,220,0.7)`.
 
@@ -94,14 +96,20 @@ Social icon tooltips are pure CSS via `::after` pseudo-elements using `data-tool
 - Internal links are **relative** (`../fr/index.html`, `css/style.css`), so the site also works from disk or in a subfolder. Only exception: `404.html` keeps root-relative links (`/css/style.css`), because the server shows it at any depth (e.g. for `/fr/missing`).
 
 - `<body id="top">` on every language page (`en/`, `fr/`, `de/`, `it/`) — required for the footer `↑` scroll anchor (`href="#top"`). `site/index.html` and `404.html` have no `↑` link and no `id="top"`.
-- Footer: `noth<span class="ember">.</span>ch vX.Y.Z, YYYY` on all 22 pages, `site/index.html` and `404.html` included. The ember dot is part of the brand. The version is the latest one in `CHANGELOG.md`: update it on every page with each new version.
+- Footer: `noth<span class="ember">.</span>ch vX.Y.Z, YYYY` on all 26 pages, `site/index.html` and `404.html` included. The ember dot is part of the brand. The version is the latest one in `CHANGELOG.md`: update it on every page with each new version. The footer also links to the privacy page of the page's language (`site/index.html` and `404.html` link to the English one).
 - All language pages and `site/index.html` (`og:url` = `https://noth.ch/`) include Open Graph meta tags (`og:title`, `og:description`, `og:type`, `og:url`, `og:image` with its width and height) and `twitter:card`. `404.html` doesn't. The image is the same everywhere: `https://noth.ch/images/og-image.jpg`.
 - Every language page has a `<link rel="canonical">` with the same address as its `og:url` (`https://noth.ch/fr/` for a home page, `https://noth.ch/fr/<page>.html` otherwise), followed by five `<link rel="alternate" hreflang>`: `en`, `fr`, `de`, `it` and `x-default` (`https://noth.ch/` for home pages, the English page otherwise). `site/index.html` only has a canonical, to `https://noth.ch/en/`. `404.html` has neither. A new page needs these links in all four languages.
 - `<title>` and `og:title` are identical. Home pages: `Philippe Noth · <the four interests> · noth.ch`. Detail pages: `<card title> · noth.ch`.
 - For screen readers and keyboards: everything between header and footer sits in one `<main>`; the language switch is the only `<nav>` and has a translated `aria-label`; each language link has `lang`, `hreflang` and an `aria-label` with the language's own name, and the active one `aria-current="true"`; the theme button has a translated `aria-label` and an `aria-pressed` that the script keeps up to date. Headings never skip a level (`h1`, then `h2`, then `h3`). On home pages the picture link of a card repeats its title link, so it has `tabindex="-1"` and `aria-hidden="true"`.
 - Home pages and `site/index.html` carry a `Person` block in JSON-LD at the end of `<head>`. Its description is the page's meta description: change both together.
-- `site/sitemap.xml` lists the 20 language pages and `site/robots.txt` points to it. A new page goes into the sitemap, once per language.
+- `site/sitemap.xml` lists the 24 language pages and `site/robots.txt` points to it. A new page goes into the sitemap, once per language.
 - Language-specific back-link text: EN "← All interests" · FR "← Tous les intérêts" · DE "← Alle Interessen" · IT "← Tutti gli interessi".
+
+### Privacy page and analytics
+
+`privacy.html` in each language folder says what the site collects: Google Analytics, the host's server logs, and the two settings kept in the browser (`theme` and `analytics` in `localStorage`). It must stay true. When a service that receives visitor data is added, changed or removed (analytics, fonts, embedded content, forms, a new host), update the four pages and their "last updated" line in the same version.
+
+Google Analytics is loaded by a small inline script in `<head>`, which does nothing when `localStorage` has `analytics` set to `off`. The button on the privacy page sets and clears that value and deletes the `_ga` cookies. Keep the loader identical on every page.
 
 ### Images
 

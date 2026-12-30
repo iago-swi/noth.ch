@@ -22,16 +22,19 @@
 <title>Philippe Noth · Traduction, voyages, randonnée et IA · noth.ch</title>
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,400&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QV8RDH4T9T"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-QV8RDH4T9T');
+(function(){
+  // Google Analytics, unless the visitor switched it off on the privacy page.
+  try{if(localStorage.getItem('analytics')==='off')return;}catch(e){}
+  var s=document.createElement('script');s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id=G-QV8RDH4T9T';
+  document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments);};
+  gtag('js',new Date());
+  gtag('config','G-QV8RDH4T9T');
+})();
 </script>
 <script type="application/ld+json">
 {
@@ -220,9 +223,10 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-row">
-      <span>noth<span class="ember">.</span>ch v1.2.0, 2026</span>
+      <span>noth<span class="ember">.</span>ch v1.3.0, 2026</span>
       <div class="footer-links">
         <a href="mailto:contact@noth.ch" class="ulink">✉&thinsp;contact@noth.ch</a>
+        <a href="privacy.html" class="ulink">Protection des données</a>
         <a href="#top" class="ulink">↑ Haut</a>
       </div>
     </div>
